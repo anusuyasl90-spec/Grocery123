@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Completed - The Market</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+    :root {
+    --market-green: #5cb85c;
+    --market-orange: #f39c12;
+}
+
+body { font-family: sans-serif; margin: 0; color: #333; }
+
+ * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Nunito Sans', sans-serif;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+}
+
+/* HEADER */
+.header {
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,.1);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    color: #2e7d32;
+}
+
+.search-box {
+    width: 65%;
+    position: relative;
+    color:white;
+}
+
+.search-box input {
+    font-size: 20px;
+    width: 100%;
+    padding: 20px 8%;
+    border-radius: 25px;
+    border: none;
+    background: #4caf50;
+    color: #fff;
+}
+
+.search-box i {
+    position: absolute;
+    right:15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #fff;
+}
+
+.header-icons{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.header-icons i{
+    font-size:20px;
+}
+
+.profile{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    background:#ccc;
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding-bottom: 15px;
+}
+
+.menu a {
+    text-decoration: none;
+    color:black;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.menu .active {
+    color: #4caf50;
+}
+/* Order Success Banner */
+.order-banner { background: var(--market-green); color: white; display: flex; justify-content: space-around; align-items: center; padding: 25px 5%; margin-bottom: 30px; }
+.banner-item span { display: block; font-size: 14px; margin-bottom: 5px; }
+.invoice-btn { background: white; border: none; padding: 12px 25px; border-radius: 20px; font-weight: bold; cursor: pointer; }
+
+/* Items List */
+.order-container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+.item-row { display: flex; align-items: center; border: 1px solid #ccc; margin-bottom: 15px; text-align: center; }
+.item-img { width: 120px; border-right: 1px solid #ccc; padding: 10px; }
+.item-img img { width: 100%; height: 80px; object-fit: contain; }
+.item-details, .item-date, .item-price { flex: 1; font-weight: 700; }
+
+/* Totals */
+.summary-line { background: var(--market-green); color: white; display: flex; justify-content: space-between; padding: 35px 50px; margin-bottom: 15px; border-radius: 2px; color:black; }
+.final-total { display: flex; justify-content: space-between; padding: 20px 30px; font-size: 1.2rem; }
+.action-footer { display: flex; justify-content: flex-end; margin: 30px 0; }
+.track-btn { background: var(--market-green); color: white; border: none; padding: 12px 40px; border-radius: 8px; font-size: 16px; cursor: pointer; }
+
+/* Footer */
+footer { background: var(--market-orange); padding: 40px 5%; }
+.footer-grid { display: flex; justify-content: space-between; }
+.footer-links { display: flex; gap: 50px; }
+.col h4 { text-transform: capitalize; margin-bottom: 15px; }
+.col a, .col p { display: block; text-decoration: none; color: #333; margin-bottom: 8px; font-size: 13px; }
+</style>
+</head>
+<body>
+
+   <!-- ===== HEADER ===== -->
+<header class="header">
+    <div class="container nav">
+        <div class="logo">
+            <img src="logo.png" width="100">
+        </div>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search product category">
+            <i class="fa fa-search"></i>
+        </div>
+             <div class="header-icons">
+        <div class="profile"><img src="pic1.png" width="40" height="40"> </div>
+     <a href="Wishlist.html">  <i class="fa-regular fa-heart"></i></a> 
+        <i class="fa fa-cart-shopping"></i>
+        <i class="fa-regular fa-bell"></i>
+    </div>
+    </div>
+
+    <nav class="menu">
+        <a href="Home.html" class="active">Home</a>
+        <a href="Shopping.html">Shopping</a>
+        <a href="Categories.html">Categories</a>
+        <a href="Blog.html">Blogs</a>
+        <a href="Contact us.html">Contact us</a>
+        <a href="About us.html">About us</a>
+    </nav>
+</header>
+
+    <section class="order-banner">
+        <div class="banner-item">
+            <span>Order ID</span>
+            <strong>#SJKD456FH</strong>
+        </div>
+        <div class="banner-item">
+            <span>Payment Method</span>
+            <strong>G-PAY</strong>
+        </div>
+        <div class="banner-item">
+            <span>Transaction Id</span>
+            <strong>TF59DHJK</strong>
+        </div>
+        <div class="banner-item">
+            <span>Estimate Delivery Date</span>
+            <strong>28 June 2025</strong>
+        </div>
+     <a href="Invoice.html"><button class="invoice-btn">Download Invoice</button></a>   
+    </section>
+
+    <main class="order-container">
+        <div class="item-row">
+            <div class="item-img"><img src="pic18.png" alt="Atta"></div>
+            <div class="item-details">Ashirvaad Attaas</div>
+            <div class="item-date">22 August 2025</div>
+            <div class="item-price">$200</div>
+        </div>
+        <div class="item-row">
+            <div class="item-img"><img src="pic21.jpg" alt="Banana"></div>
+            <div class="item-details">Ashirvaad Attaas</div>
+            <div class="item-date">22 August 2025</div>
+            <div class="item-price">$14</div>
+        </div>
+        <div class="item-row">
+            <div class="item-img"><img src="pic19.png" alt="Cabbage"></div>
+            <div class="item-details">Ashirvaad Attaas</div>
+            <div class="item-date">22 August 2025</div>
+            <div class="item-price">$134</div>
+        </div>
+
+        <div class="summary-line">
+            <span>Shipping</span>
+            <span>$.00.0</span>
+        </div>
+        <div class="summary-line">
+            <span>Taxes</span>
+            <span>$.00.0</span>
+        </div>
+        <div class="summary-line">
+            <span>Coupon Discount</span>
+            <span>$.100</span>
+        </div>
+
+        <div class="final-total">
+            <span>Total</span>
+            <strong>$.248</strong>
+        </div>
+
+        <div class="action-footer">
+        <a href="Track order.html"><button class="track-btn">Track Order</button></a>    
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-logo-section">
+                <img src="logo-footer.png" alt="Logo">
+                <p>Follow Us On :</p>
+                <div class="socials">
+                    <i class="fa-brands fa-facebook"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div class="col">
+                    <h4>company</h4>
+                    <a href="#">About us</a><a href="#">Blog</a>
+                </div>
+                <div class="col">
+                    <h4>Customer service</h4>
+                    <a href="#">My Account</a><a href="#">Return</a>
+                </div>
+                <div class="col">
+                    <h4>Contact info</h4>
+                    <p>123-456-789</p>
+                    <p>Mumbai-001</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

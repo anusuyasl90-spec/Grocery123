@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Market – Grocery Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="cdn.jsdelivr.net">
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Nunito Sans', sans-serif;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+}
+
+/* HEADER */
+.header {
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,.1);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    color: #2e7d32;
+}
+
+.search-box {
+    width: 65%;
+    position: relative;
+    color:white;
+}
+
+.search-box input {
+    font-size: 20px;
+    width: 100%;
+    padding: 20px 8%;
+    border-radius: 25px;
+    border: none;
+    background: #4caf50;
+    color: #fff;
+}
+
+.search-box i {
+    position: absolute;
+    right:15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #fff;
+}
+
+.header-icons{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.header-icons i{
+    font-size:20px;
+}
+.user-menu{
+    position: relative;
+    width: fit-content;
+}
+
+.user-btn{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    background: #f5f5f5;
+    padding: 8px 12px;
+    border-radius: 25px;
+}
+
+.user-btn img{
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+}
+
+.dropdown{
+    position: absolute;
+    top: 55px;
+    right: -100px;
+    background: rgb(32, 163, 32);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    width: 200px;
+    display: none;
+    overflow: hidden;
+}
+
+.dropdown a{
+    display: block;
+    padding: 12px 15px;
+    text-decoration: none;
+    color:white;
+    font-size: 14px;
+}
+
+.profile{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    background:#ccc;
+}
+
+.notification-container{
+    position: relative;
+    width: fit-content;
+}
+
+.bell-icon{
+    font-size: 26px;
+    cursor: pointer;
+    position: relative;
+}
+
+.badge{
+    position: absolute;
+    top: 0px;
+    right: -2px;
+    background: red;
+    color: white;
+    font-size: 5px;
+    padding: 2px 6px;
+    border-radius: 150%;
+}
+
+.notification-box{
+    position: absolute;
+    top: 40px;
+    right: 0;
+    width: 720px;
+    background: #2ecc71;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    display: none;
+}
+
+.notification-box h4{
+    margin: 0;
+    padding: 12px;
+    background: #2ecc71;
+    color: white;
+    border-radius: 10px 10px 0 0;
+}
+
+.notification-item{
+    padding: 12px;
+    font-size: 14px;
+    border-bottom: 1px solid #eee;
+}
+
+.notification-item:last-child{
+    border-bottom: none;
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding-bottom: 15px;
+}
+
+.menu a {
+    text-decoration: none;
+    color:black;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.menu .active {
+    color: #4caf50;
+}
+
+/* HERO */
+.hero {
+    width:100%;
+    height: 420px;
+    background: url('pic2.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    color: #0c0c0c;
+}
+
+.hero-content {
+    margin-left: 10%;
+    max-width: 850px;
+}
+
+.hero h1 {
+    margin-top:-50px;
+    color:white;
+    font-size: 62px;
+    font-weight: 400;
+}
+.hero p{
+margin-top:20px;
+    color:white;
+    font-size: 45px;
+    font-weight: 300;
+}
+.hero span{
+    font-size: 20px;
+    color:white;
+    font-weight: 700;
+}
+.btn-group {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* COMMON */
+.btn {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
+
+/* SHOP NOW BUTTON */
+.shop-btn {
+    background: #4CAF50;
+    color: #fff;
+    padding: 14px 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+}
+
+.shop-btn span {
+    font-size: 18px;
+}
+
+/* ENQUIRY BUTTON */
+.enquiry-btn {
+    background: transparent;
+    color: #ffb300;
+    font-weight: 600;
+    border-bottom: 2px dotted #eeedec;
+    padding: 10px 4px;
+}
+
+.views{
+    display:flex;
+
+}
+.image2{
+    margin-left:-20px;
+
+}
+.views p{
+    margin-top: 30px;
+}
+/* SECTION */
+.section {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.section-title {
+    color: #ff9800;
+    font-size: 40px;
+    margin-bottom: 40px;
+}
+
+/* FEATURES */
+.features {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.feature-card {
+    width: 200px;
+    height:250px;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.1);
+}
+.feature-card img{
+    width:100px;
+    height:100px;
+    border-radius: 120px;
+    border:1px solid black;
+}
+.feature-card p{
+    margin-top:40px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* CATEGORIES */
+.categories {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+}
+
+.cat img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+}
+.section-title h2{
+    font-size: 20px;
+}
+/* DEALS */
+.deals {
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+}
+
+.deal-card img {
+    width: 400px;
+    border-radius: 20px;
+}
+.deal-card p{
+    margin-top: 20px;
+}
+.btn{
+    background-color: #4CAF50;
+    margin-left: -90px;
+    margin-top: 20px;
+    border-radius: 40px;
+    padding: 10px 30px;
+}
+
+/* PRODUCTS */
+.products {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.product {
+    width: 220px;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.1);
+    position: relative;
+}
+.product img{
+    width:200px;
+    height:200px;
+}
+.product span{
+    display:flex;
+    font-weight: 600;
+    text-align: left;
+    color:#2e7d32
+}
+.product h4{
+    text-align: left;
+}
+.product p{
+    text-align: left;
+}
+.rating{
+    margin-right:-90px;
+    margin-top:-20px;
+}
+button{
+    align-items: right;
+    margin-right: -100px;
+    margin-top: -50px;
+    background-color: #d3d6d3;
+    color: #000;
+    border-radius: 30px;
+    border: 1px solid black;
+}
+button img{
+    width:40px;
+    height:40px;
+}
+.discount {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #d3d6d3;
+    color: #fff;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 5px;
+}
+/* FAQ */
+/* FAQ */
+.section-faq{
+    width: 70%;
+    margin: 15px auto;
+    padding: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.1);
+    border-radius: 10px;
+}
+.footer{
+    background:#f4a100;
+    color:#000;
+    padding:40px 60px 20px;
+}
+
+.footer-container{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+}
+
+.footer-left{
+    width:220px;
+}
+
+.logo{
+    width:140px;
+    margin-bottom:15px;
+}
+
+.follow-text{
+    margin:15px 0 10px;
+    font-weight:500;
+}
+
+.social-icons{
+    display:flex;
+    gap:15px;
+}
+
+.icon{
+    width:40px;
+    height:40px;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:5px;
+    font-size:18px;
+}
+
+.footer-col h4{
+    font-size:18px;
+    font-weight:600;
+    margin-bottom:12px;
+}
+
+.footer-col p{
+    margin-bottom:10px;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.footer-bottom{
+    margin-top:30px;
+    text-align:center;
+    font-size:14px;
+}
+
+.footer-bottom .links{
+    margin-top:8px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+    <div class="container nav">
+        <div class="logo">
+            <img src="logo.png" width="100">
+        </div>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search product category">
+            <i class="fa fa-search"></i>
+        </div>
+             <div class="header-icons">
+        <div class="user-menu">
+    <div class="user-btn" onclick="toggleDropdown()">
+        <img src="pic1.png" alt="User">
+    </div>
+
+    <div class="dropdown" id="dropdownMenu">
+        <a href="My Account.html"> Personal Information</a>
+        <a href="My order.html"> My Order</a>
+        <a href="Track order.html"> Tracking order</a>
+        <a href="Password manager.html"> Password manager</a>
+        <a href="Logout.html"> Logout</a>
+    </div>
+</div>
+<script>
+
+function toggleDropdown(){
+    const menu = document.getElementById("dropdownMenu");
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+document.addEventListener("click", function(event){
+    const userMenu = document.querySelector(".user-menu");
+    const dropdown = document.getElementById("dropdownMenu");
+
+    if(!userMenu.contains(event.target)){
+        dropdown.style.display = "none";
+    }
+});
+</script>
+
+     <a href="Wishlist.html">  <i class="fa-regular fa-heart"></i></a> 
+        <i class="fa fa-cart-shopping"></i>
+ <div class="notification-container">
+    <div class="bell-icon" onclick="toggleNotification()">
+                <i class="fa-regular fa-bell"></i>
+        <span class="badge">.</span>
+    </div>
+
+    <div class="notification-box" id="notificationBox">
+        <h4>Order Updates</h4>
+
+        <div class="notification-item">
+            Your order has been placed successfully! We’ll notify you once it’s out for delivery.
+            <br>
+            Good news! Your groceries are on the way. Track your delivery in real time.
+            <br>
+            Your order has been delivered. Thank you for shopping with us!
+
+        </div>
+    </div>
+</div>
+<script>
+function toggleNotification(){
+    const box = document.getElementById("notificationBox");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+}
+
+document.addEventListener("click", function(e){
+    const container = document.querySelector(".notification-container");
+    const box = document.getElementById("notificationBox");
+
+    if(!container.contains(e.target)){
+        box.style.display = "none";
+    }
+});
+</script>
+    </div>
+    </div>
+
+    <nav class="menu">
+        <a href="Home.html" class="active">Home</a>
+        <a href="Shopping.html">Shopping</a>
+        <a href="Categories.html">Categories</a>
+        <a href="Blog.html">Blogs</a>
+        <a href="Contact us.html">Contact us</a>
+        <a href="About us.html">About us</a>
+    </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Explore Fresh & Healthy</h1>
+        <p>Convenience and Trust your way</p>
+        <span>Your trusted online grocery store for quick, easy, and reliable shopping – freshness delivered within hours.</span>
+       <div class="btn-group">
+    <button class="btn shop-btn">
+        Shop now <span>→</span>
+    </button>
+
+    <button class="btn enquiry-btn">
+        Enquiry Furniture
+    </button>
+</div>
+
+    </div>
+</section>
+<div class="views">
+    <div class="Ratings">
+    <img src="pic3.png" width="200" class="image1">
+    <img src="pic4.jpg" width="60" class="image2">
+</div>
+  <p>  <b>4.9k Ratings+</b><br>Trusted by 50k customers</p>
+</div>
+<!-- ===== WHY CHOOSE US ===== -->
+<section class="section">
+    <h2 class="section-title">Why Choose Us!</h2>
+
+    <div class="features">
+        <div class="feature-card">
+            <img src="pic5.png">
+            <p>Fresh & Handpicked</p>
+        </div>
+        <div class="feature-card">
+            <img src="pic6.jpg">
+            <p>Fast & Reliable Delivery</p>
+        </div>
+        <div class="feature-card">
+            <img src="pic7 (2).png">
+            <p>Affordable Prices</p>
+        </div>
+        <div class="feature-card">
+            <img src="pic8.png">
+            <p>Wide Variety</p>
+        </div>
+        <div class="feature-card">
+            <img src="pic7.png">
+            <p>Quality & Trust</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+<section class="section">
+    <h2 class="section-title">Categories</h2>
+
+    <div class="categories">
+        <div class="cat"><img src="pic9.png"><p>Vegetables</p></div>
+        <div class="cat"><img src="pic10.png"><p>Fresh fruits</p></div>
+        <div class="cat"><img src="pic11.png"><p>Milk & egg</p></div>
+        <div class="cat"><img src="pic12.png"><p>Dry fruits</p></div>
+        <div class="cat"><img src="pic13.png"><p>House hold</p></div>
+    </div>
+</section>
+
+<!-- ===== DEALS ===== -->
+<section class="section">
+    <h2 class="section-title">Deals flat 25% off</h2>
+
+    <div class="deals">
+        <div class="deal-card">
+            <img src="pic14.png">
+            <p>Fresh vegetables have 25% OFF</p>
+        <a href="Categories.html"><button class="btn">Shop now</button></a>    
+        </div>
+        <div class="deal-card">
+            <img src="pic15.png">
+            <p>Fresh fruits have 25% OFF</p>
+        <a href="Categories.html"><button class="btn">Shop now</button></a>    
+        </div>
+    </div>
+</section>
+
+<!-- ===== FEATURED PRODUCTS ===== -->
+<section class="section">
+    <h2 class="section-title">Featured products</h2>
+
+    <div class="products">
+        <div class="product">
+            <span class="discount">20% off</span>
+            <img src="p1.png">
+            <span>Fruits</span><div class="rating">⭐ 4.5</div>
+            <h4>Fresh Strawberry</h4>
+            <p style="color:#5c5a5a;">500g</p>
+            <p class="price">$56</p>
+            <button>Add</button>
+        </div>
+
+        <div class="product">
+            <span class="discount">20% off</span>
+            <img src="p2.png">
+            <span>Vegetables</span><div class="rating">⭐ 4.5</div>
+            <h4>Fresh Combo</h4>
+            <p style="color:#5c5a5a;">500g</p>
+            <p class="price">$56</p>
+            <button>Add</button>
+        </div>
+
+        <div class="product">
+            <span class="discount">20% off</span>
+            <img src="p3.png">
+            <span>Fruits</span><div class="rating">⭐ 4.5</div>
+            <h4>Fresh Lemon</h4>
+            <p style="color:#5c5a5a;">500g</p>
+            <p class="price">$56</p>
+            <button>Add</button>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section-faq">
+
+    
+        <summary style="font-size: 25px; text-align: left;">1.) Do you offer free delivery? </summary>
+        <p style="font-size: 20px; text-align: left;padding:20px;">Yes, we offer free standard delivery on all orders above ₹5,000.</p>
+   
+        <summary style="font-size: 25px; text-align:left;">2.) How long will it take to receive my order?</summary>
+        <p style="font-size: 20px; text-align: left;padding:20px;">Most orders are delivered within 5–10 business days.</p>
+    
+        <summary style="font-size: 25px; text-align:left;">3.) Can I return grocery after purchase?</summary>
+        <p style="font-size: 20px; text-align: left;padding:20px;">Yes, returns are accepted within 7 days.</p>
+    
+        <summary style="font-size: 25px; text-align:left;">4.) How can I contact customer support?</summary>
+        <p style="font-size: 20px; text-align: left;padding:20px;">Email: example@gmail.com | Phone: 1800-123-4567</p>
+    
+</section>
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <!-- Left Section -->
+        <div class="footer-left">
+            <img src="logo.png" class="logo" alt="logo">
+
+            <p class="follow-text">Follow Us On :</p>
+
+            <div class="social-icons">
+                <div class="icon"><i class="fab fa-facebook-f"></i></div>
+                <div class="icon"><i class="fab fa-instagram"></i></div>
+                <div class="icon"><i class="fab fa-whatsapp"></i></div>
+            </div>
+        </div>
+
+        <!-- Company -->
+        <div class="footer-col">
+            <h4>company</h4>
+            <p>About us</p>
+            <p>Blog</p>
+            <p>Contact us</p>
+            <p>Career</p>
+        </div>
+
+        <!-- Customer Service -->
+        <div class="footer-col">
+            <h4>Customer service</h4>
+            <p>My Account</p>
+            <p>Track your order</p>
+            <p>Return</p>
+            <p>FAQ</p>
+        </div>
+
+        <!-- Our Information -->
+        <div class="footer-col">
+            <h4>Our information</h4>
+            <p>Privacy</p>
+            <p>User terms&Conditions</p>
+            <p>Return Policy</p>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="footer-col">
+            <h4>Contact info</h4>
+            <p>123-456-789</p>
+            <p>example@gmail.com</p>
+            <p>72,north street</p>
+            <p>Mumbai-001</p>
+        </div>
+
+    </div>
+
+    <!-- Bottom -->
+    <div class="footer-bottom">
+        <p>© 2025 My market. All rights reserved.</p>
+        <p class="links">Terms & Conditions | Privacy Policy</p>
+    </div>
+</footer>
+
+</body>
+</html>

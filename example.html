@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+    font-family: Arial, sans-serif;
+    padding: 50px;
+}
+
+.notification-container{
+    position: relative;
+    width: fit-content;
+}
+
+.bell-icon{
+    font-size: 26px;
+    cursor: pointer;
+    position: relative;
+}
+
+.badge{
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    background: red;
+    color: white;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+
+.notification-box{
+    position: absolute;
+    top: 40px;
+    right: -400px;
+    width: 800px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    display: none;
+}
+
+.notification-box h4{
+    margin: 0;
+    padding: 12px;
+    background: #2ecc71;
+    color: white;
+    border-radius: 10px 10px 0 0;
+}
+
+.notification-item{
+    padding: 12px;
+    font-size: 14px;
+    border-bottom: 1px solid #eee;
+}
+
+.notification-item:last-child{
+    border-bottom: none;
+}
+
+    </style>
+</head>
+<body>
+    <div class="notification-container">
+    <div class="bell-icon" onclick="toggleNotification()">
+        🔔
+        <span class="badge">3</span>
+    </div>
+
+    <div class="notification-box" id="notificationBox">
+        <h4>Order Updates</h4>
+
+        <div class="notification-item">
+            Your order has been placed successfully! We’ll notify you once it’s out for delivery.
+            Good news! Your groceries are on the way. Track your delivery in real time.
+            Your order has been delivered. Thank you for shopping with us!
+
+        </div>
+    </div>
+</div>
+<script>
+function toggleNotification(){
+    const box = document.getElementById("notificationBox");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+}
+
+document.addEventListener("click", function(e){
+    const container = document.querySelector(".notification-container");
+    const box = document.getElementById("notificationBox");
+
+    if(!container.contains(e.target)){
+        box.style.display = "none";
+    }
+});
+</script>
+</body>
+</html>
+

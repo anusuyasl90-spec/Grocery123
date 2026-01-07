@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="cdn.jsdelivr.net">
+
+<style>
+       * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Nunito Sans', sans-serif;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+}
+
+/* HEADER */
+.header {
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,.1);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    color: #2e7d32;
+}
+
+.search-box {
+    width: 65%;
+    position: relative;
+    color:white;
+}
+
+.search-box input {
+    font-size: 20px;
+    width: 100%;
+    padding: 20px 8%;
+    border-radius: 25px;
+    border: none;
+    background: #4caf50;
+    color: #fff;
+}
+
+.search-box i {
+    position: absolute;
+    right:15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #fff;
+}
+
+.header-icons{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.header-icons i{
+    font-size:20px;
+}
+.user-menu{
+    position: relative;
+    width: fit-content;
+}
+
+.user-btn{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    background: #f5f5f5;
+    padding: 8px 12px;
+    border-radius: 25px;
+}
+
+.user-btn img{
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+}
+
+.dropdown{
+    position: absolute;
+    top: 55px;
+    right: -100px;
+    background: rgb(32, 163, 32);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    width: 200px;
+    display: none;
+    overflow: hidden;
+}
+
+.dropdown a{
+    display: block;
+    padding: 12px 15px;
+    text-decoration: none;
+    color:white;
+    font-size: 14px;
+}
+
+.profile{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    background:#ccc;
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding-bottom: 15px;
+}
+
+.menu a {
+    text-decoration: none;
+    color:black;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.menu .active {
+    color: #4caf50;
+}
+
+    /* Container Spacing */
+.invoice-page {
+    padding: 40px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Product Item Boxes */
+.invoice-item {
+    display: flex;
+    border: 1px solid #333;
+    margin-bottom: 20px;
+    height: 120px;
+    background: #fff;
+}
+
+.item-img {
+    width: 120px;
+    border-right: 1px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+
+.item-img img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.item-info {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+/* Green Summary Bars */
+.summary-bars {
+    margin-top: 40px;
+}
+
+.green-bar {
+    background-color: #5cb85c;
+    color: #000; /* Text is black in the image */
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 30px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+/* Final Total Section */
+.final-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 30px;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.total-amount {
+    color: #000;
+}
+.footer{
+    background:#f4a100;
+    color:#000;
+    padding:40px 60px 20px;
+}
+
+.footer-container{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+}
+
+.footer-left{
+    width:220px;
+}
+
+.logo{
+    width:140px;
+    margin-bottom:15px;
+}
+
+.follow-text{
+    margin:15px 0 10px;
+    font-weight:500;
+}
+
+.social-icons{
+    display:flex;
+    gap:15px;
+}
+
+.icon{
+    width:40px;
+    height:40px;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:5px;
+    font-size:18px;
+}
+
+.footer-col h4{
+    font-size:18px;
+    font-weight:600;
+    margin-bottom:12px;
+}
+
+.footer-col p{
+    margin-bottom:10px;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.footer-bottom{
+    margin-top:30px;
+    text-align:center;
+    font-size:14px;
+}
+
+.footer-bottom .links{
+    margin-top:8px;
+}
+
+</style>
+</head>
+<body>
+ <!-- ===== HEADER ===== -->
+<header class="header">
+    <div class="container nav">
+        <div class="logo">
+            <img src="logo.png" width="100">
+        </div>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search product category">
+            <i class="fa fa-search"></i>
+        </div>
+             <div class="header-icons">
+        <div class="user-menu">
+    <div class="user-btn" onclick="toggleDropdown()">
+        <img src="pic1.png" alt="User">
+    </div>
+
+    <div class="dropdown" id="dropdownMenu">
+        <a href="My Account.html"> Personal Information</a>
+        <a href="My order.html"> My Order</a>
+        <a href="Track order.html"> Tracking order</a>
+        <a href="Password manager.html"> Password manager</a>
+        <a href="Logout.html"> Logout</a>
+    </div>
+</div>
+<script>
+
+function toggleDropdown(){
+    const menu = document.getElementById("dropdownMenu");
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+document.addEventListener("click", function(event){
+    const userMenu = document.querySelector(".user-menu");
+    const dropdown = document.getElementById("dropdownMenu");
+
+    if(!userMenu.contains(event.target)){
+        dropdown.style.display = "none";
+    }
+});
+</script>
+
+     <a href="Wishlist.html">  <i class="fa-regular fa-heart"></i></a> 
+        <i class="fa fa-cart-shopping"></i>
+        <i class="fa-regular fa-bell"></i>
+    </div>
+    </div>
+
+    <nav class="menu">
+        <a href="Home.html" class="active">Home</a>
+        <a href="Shopping.html">Shopping</a>
+        <a href="Categories.html">Categories</a>
+        <a href="Blog.html">Blogs</a>
+        <a href="Contact us.html">Contact us</a>
+        <a href="About us.html">About us</a>
+    </nav>
+</header>
+   <main class="container invoice-page">
+    <div class="product-list">
+        <div class="invoice-item">
+            <div class="item-img"><img src="pic18.png" alt="Atta"></div>
+            <div class="item-info">
+                <span class="name">Ashirvaad Attaas</span>
+                <span class="date">22 August 2025</span>
+                <span class="price">$200</span>
+            </div>
+        </div>
+        <div class="invoice-item">
+            <div class="item-img"><img src="pic21.jpg" alt="Bananas"></div>
+            <div class="item-info">
+                <span class="name">Ashirvaad Attaas</span>
+                <span class="date">22 August 2025</span>
+                <span class="price">$14</span>
+            </div>
+        </div>
+        <div class="invoice-item">
+            <div class="item-img"><img src="pic19.png" alt="Cabbage"></div>
+            <div class="item-info">
+                <span class="name">Ashirvaad Attaas</span>
+                <span class="date">22 August 2025</span>
+                <span class="price">$134</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="summary-bars">
+        <div class="green-bar">
+            <span>Shipping</span>
+            <span>$.00.0</span>
+        </div>
+        <div class="green-bar">
+            <span>Taxes</span>
+            <span>$.00.0</span>
+        </div>
+        <div class="green-bar">
+            <span>Coupon Discount</span>
+            <span>$.100</span>
+        </div>
+    </div>
+
+    <div class="final-total">
+        <span>Total</span>
+        <span class="total-amount">$.248</span>
+    </div>
+</main>
+<footer class="footer">
+    <div class="footer-container">
+
+        <!-- Left Section -->
+        <div class="footer-left">
+            <img src="logo.png" class="logo" alt="logo">
+
+            <p class="follow-text">Follow Us On :</p>
+
+            <div class="social-icons">
+                <div class="icon"><i class="fab fa-facebook-f"></i></div>
+                <div class="icon"><i class="fab fa-instagram"></i></div>
+                <div class="icon"><i class="fab fa-whatsapp"></i></div>
+            </div>
+        </div>
+
+        <!-- Company -->
+        <div class="footer-col">
+            <h4>company</h4>
+            <p>About us</p>
+            <p>Blog</p>
+            <p>Contact us</p>
+            <p>Career</p>
+        </div>
+
+        <!-- Customer Service -->
+        <div class="footer-col">
+            <h4>Customer service</h4>
+            <p>My Account</p>
+            <p>Track your order</p>
+            <p>Return</p>
+            <p>FAQ</p>
+        </div>
+
+        <!-- Our Information -->
+        <div class="footer-col">
+            <h4>Our information</h4>
+            <p>Privacy</p>
+            <p>User terms&Conditions</p>
+            <p>Return Policy</p>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="footer-col">
+            <h4>Contact info</h4>
+            <p>123-456-789</p>
+            <p>example@gmail.com</p>
+            <p>72,north street</p>
+            <p>Mumbai-001</p>
+        </div>
+
+    </div>
+
+    <!-- Bottom -->
+    <div class="footer-bottom">
+        <p>© 2025 My market. All rights reserved.</p>
+        <p class="links">Terms & Conditions | Privacy Policy</p>
+    </div>
+</footer>
+
+
+</body>
+</html>

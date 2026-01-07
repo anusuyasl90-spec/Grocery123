@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist</title>
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="cdn.jsdelivr.net">
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Nunito Sans', sans-serif;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+}
+
+/* HEADER */
+.header {
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,.1);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    color: #2e7d32;
+}
+
+.search-box {
+    width: 65%;
+    position: relative;
+    color:white;
+}
+
+.search-box input {
+    font-size: 20px;
+    width: 100%;
+    padding: 20px 8%;
+    border-radius: 25px;
+    border: none;
+    background: #4caf50;
+    color: #fff;
+}
+
+.search-box i {
+    position: absolute;
+    right:15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #fff;
+}
+
+.header-icons{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.header-icons i{
+    font-size:20px;
+}
+.user-menu{
+    position: relative;
+    width: fit-content;
+}
+
+.user-btn{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    background: #f5f5f5;
+    padding: 8px 12px;
+    border-radius: 25px;
+}
+
+.user-btn img{
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+}
+
+.dropdown{
+    position: absolute;
+    top: 55px;
+    right: -100px;
+    background: rgb(32, 163, 32);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    width: 200px;
+    display: none;
+    overflow: hidden;
+}
+
+.dropdown a{
+    display: block;
+    padding: 12px 15px;
+    text-decoration: none;
+    color:white;
+    font-size: 14px;
+}
+
+.profile{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    background:#ccc;
+}
+
+.notification-container{
+    position: relative;
+    width: fit-content;
+}
+
+.bell-icon{
+    font-size: 26px;
+    cursor: pointer;
+    position: relative;
+}
+
+.badge{
+    position: absolute;
+    top: 0px;
+    right: -2px;
+    background: red;
+    color: white;
+    font-size: 5px;
+    padding: 2px 6px;
+    border-radius: 150%;
+}
+
+.notification-box{
+    position: absolute;
+    top: 40px;
+    right: 0;
+    width: 720px;
+    background: #2ecc71;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    display: none;
+}
+
+.notification-box h4{
+    margin: 0;
+    padding: 12px;
+    background: #2ecc71;
+    color: white;
+    border-radius: 10px 10px 0 0;
+}
+
+.notification-item{
+    padding: 12px;
+    font-size: 14px;
+    border-bottom: 1px solid #eee;
+}
+
+.notification-item:last-child{
+    border-bottom: none;
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding-bottom: 15px;
+}
+
+.menu a {
+    text-decoration: none;
+    color:black;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.menu .active {
+    color: #4caf50;
+}
+    :root {
+    --primary-green: #5cb85c;
+    --market-orange: #f39c12;
+    --text-dark: #333;
+    --bg-light: #f9f9f9;
+}
+
+* { box-sizing: border-box; font-family: 'Arial', sans-serif; margin: 0; padding: 0; }
+
+/* Header & Nav */
+header { padding: 10px 5%; border-bottom: 1px solid #eee; }
+.top-nav { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; }
+.logo img { height: 60px; }
+.search-bar { background: var(--primary-green); border-radius: 25px; display: flex; width: 45%; padding: 5px 20px; }
+.search-bar input { border: none; background: none; color: white; width: 100%; padding: 8px; outline: none; }
+.search-bar input::placeholder { color: #fff; opacity: 0.8; }
+.user-actions { display: flex; gap: 20px; align-items: center; font-size: 1.2rem; }
+.avatar { width: 35px; border-radius: 50%; }
+
+nav ul { display: flex; justify-content: center; gap: 30px; list-style: none; padding: 10px 0; }
+nav a { text-decoration: none; color: #444; font-weight: 500; font-size: 14px; }
+nav .active { color: var(--primary-green); }
+
+/* Footer */
+footer { background: var(--market-orange); padding: 40px 5% 20px; margin-top: 50px; }
+.footer-container { display: flex; justify-content: space-between; flex-wrap: wrap; margin-bottom: 30px; }
+.footer-col h4 { text-transform: capitalize; margin-bottom: 15px; }
+.footer-col p, .footer-col a { display: block; text-decoration: none; color: #333; margin-bottom: 8px; font-size: 13px; }
+.social-icons { display: flex; gap: 15px; font-size: 1.5rem; margin-top: 15px; }
+.copyright { text-align: center; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 15px; font-size: 11px; }
+
+/* Product Cards (Reusable) */
+.product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 20px 0; }
+.product-card { background: var(--bg-light); border: 1px solid #eee; border-radius: 10px; padding: 15px; position: relative; }
+.badge { position: absolute; top: 10px; left: 10px; background: #cddc39; padding: 3px 7px; font-size: 11px; }
+.add-btn { border: 1px solid #ccc; background: white; padding: 5px 12px; border-radius: 20px; cursor: pointer; }
+.footer{
+    background:#f4a100;
+    color:#000;
+    padding:40px 60px 20px;
+}
+
+.footer-container{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+}
+
+.footer-left{
+    width:220px;
+}
+
+.logo{
+    width:140px;
+    margin-bottom:15px;
+}
+
+.follow-text{
+    margin:15px 0 10px;
+    font-weight:500;
+}
+
+.social-icons{
+    display:flex;
+    gap:15px;
+}
+
+.icon{
+    width:40px;
+    height:40px;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:5px;
+    font-size:18px;
+}
+
+.footer-col h4{
+    font-size:18px;
+    font-weight:600;
+    margin-bottom:12px;
+}
+
+.footer-col p{
+    margin-bottom:10px;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.footer-bottom{
+    margin-top:30px;
+    text-align:center;
+    font-size:14px;
+}
+
+.footer-bottom .links{
+    margin-top:8px;
+}
+
+</style>
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+<header class="header">
+    <div class="container nav">
+        <div class="logo">
+            <img src="logo.png" width="100">
+        </div>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search product category">
+            <i class="fa fa-search"></i>
+        </div>
+             <div class="header-icons">
+        <div class="user-menu">
+    <div class="user-btn" onclick="toggleDropdown()">
+        <img src="pic1.png" alt="User">
+    </div>
+
+    <div class="dropdown" id="dropdownMenu">
+        <a href="My Account.html"> Personal Information</a>
+        <a href="My order.html"> My Order</a>
+        <a href="Track order.html"> Tracking order</a>
+        <a href="Password manager.html"> Password manager</a>
+        <a href="Logout.html"> Logout</a>
+    </div>
+</div>
+<script>
+
+function toggleDropdown(){
+    const menu = document.getElementById("dropdownMenu");
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+document.addEventListener("click", function(event){
+    const userMenu = document.querySelector(".user-menu");
+    const dropdown = document.getElementById("dropdownMenu");
+
+    if(!userMenu.contains(event.target)){
+        dropdown.style.display = "none";
+    }
+});
+</script>
+
+     <a href="Wishlist.html">  <i class="fa-regular fa-heart"></i></a> 
+        <i class="fa fa-cart-shopping"></i>
+ <div class="notification-container">
+    <div class="bell-icon" onclick="toggleNotification()">
+                <i class="fa-regular fa-bell"></i>
+        <span class="badge">.</span>
+    </div>
+
+    <div class="notification-box" id="notificationBox">
+        <h4>Order Updates</h4>
+
+        <div class="notification-item">
+            Your order has been placed successfully! We’ll notify you once it’s out for delivery.
+            <br>
+            Good news! Your groceries are on the way. Track your delivery in real time.
+            <br>
+            Your order has been delivered. Thank you for shopping with us!
+
+        </div>
+    </div>
+</div>
+<script>
+function toggleNotification(){
+    const box = document.getElementById("notificationBox");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+}
+
+document.addEventListener("click", function(e){
+    const container = document.querySelector(".notification-container");
+    const box = document.getElementById("notificationBox");
+
+    if(!container.contains(e.target)){
+        box.style.display = "none";
+    }
+});
+</script>
+    </div>
+    </div>
+
+    <nav class="menu">
+        <a href="Home.html" class="active">Home</a>
+        <a href="Shopping.html">Shopping</a>
+        <a href="Categories.html">Categories</a>
+        <a href="Blog.html">Blogs</a>
+        <a href="Contact us.html">Contact us</a>
+        <a href="About us.html">About us</a>
+    </nav>
+</header>
+
+
+    <main style="padding: 40px 5%;">
+    <h2 style="text-align: center; margin-bottom: 30px;">Whislist Section</h2>
+    
+    <table style="width: 100%; border-collapse: collapse; border: 1px solid #333;">
+        <thead style="background: var(--primary-green); color: white;">
+            <tr>
+                <th style="padding: 15px;">Product</th>
+                <th>Names</th>
+                <th>Price</th>
+                <th>Date Added</th>
+                <th>Stock Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="border-bottom: 1px solid #333; text-align: center;">
+                <td style="padding: 15px;"><img src="pic18.png" style="width: 150px; border: 1px solid #ddd; padding: 5px;"></td>
+                <td>Ashirvaad Attaas</td>
+                <td><strong>$200</strong></td>
+                <td>22 July 2025</td>
+                <td style="color: var(--market-orange);">InStock</td>
+                <td><a href="Description.html"><button style="background: var(--primary-green); color: white; border: none; padding: 10px 25px; border-radius: 10px; cursor: pointer;">Add to Cart</button></a> </td>
+            </tr>
+            <tr style="border-bottom: 1px solid #333; text-align: center;">
+                <td style="padding: 15px;"><img src="pic21.jpg" style="width: 150px; border: 1px solid #ddd; padding: 5px;"></td>
+                <td>Ashirvaad Attaas</td>
+                <td><strong>$200</strong></td>
+                <td>22 July 2025</td>
+                <td style="color: var(--market-orange);">InStock</td>
+                <td><button style="background: var(--primary-green); color: white; border: none; padding: 10px 25px; border-radius: 10px; cursor: pointer;">Add to Cart</button></td>
+            </tr>
+            <tr style="border-bottom: 1px solid #333; text-align: center;">
+                <td style="padding: 15px;"><img src="pic19.png" style="width: 150px; border: 1px solid #ddd; padding: 5px;"></td>
+                <td>Ashirvaad Attaas</td>
+                <td><strong>$200</strong></td>
+                <td>22 July 2025</td>
+                <td style="color: var(--market-orange);">InStock</td>
+                <td><button style="background: var(--primary-green); color: white; border: none; padding: 10px 25px; border-radius: 10px; cursor: pointer;">Add to Cart</button></td>
+            </tr>
+            </tbody>
+    </table>
+
+    <div style="display: flex; justify-content: space-between; margin-top: 30px; align-items: center;">
+        <div>
+            <span>Wishlist link</span>
+            <input type="text" value="http://example.com" style="padding: 10px; border: 1px solid #ccc; border-radius: 5px; margin: 0 10px;">
+            <button style="background: var(--primary-green); color: white; border: none; padding: 10px 20px; border-radius: 8px;">Copy link</button>
+        </div>
+        <div>
+            <span style="color: var(--market-orange); margin-right: 20px; cursor: pointer;">clear Wishlist</span>
+            <button style="background: var(--primary-green); color: white; border: none; padding: 12px 30px; border-radius: 8px;">Add to Cart</button>
+        </div>
+    </div>
+</main>
+<footer class="footer">
+    <div class="footer-container">
+
+        <!-- Left Section -->
+        <div class="footer-left">
+            <img src="logo.png" class="logo" alt="logo">
+
+            <p class="follow-text">Follow Us On :</p>
+
+            <div class="social-icons">
+                <div class="icon"><i class="fab fa-facebook-f"></i></div>
+                <div class="icon"><i class="fab fa-instagram"></i></div>
+                <div class="icon"><i class="fab fa-whatsapp"></i></div>
+            </div>
+        </div>
+
+        <!-- Company -->
+        <div class="footer-col">
+            <h4>company</h4>
+            <p>About us</p>
+            <p>Blog</p>
+            <p>Contact us</p>
+            <p>Career</p>
+        </div>
+
+        <!-- Customer Service -->
+        <div class="footer-col">
+            <h4>Customer service</h4>
+            <p>My Account</p>
+            <p>Track your order</p>
+            <p>Return</p>
+            <p>FAQ</p>
+        </div>
+
+        <!-- Our Information -->
+        <div class="footer-col">
+            <h4>Our information</h4>
+            <p>Privacy</p>
+            <p>User terms&Conditions</p>
+            <p>Return Policy</p>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="footer-col">
+            <h4>Contact info</h4>
+            <p>123-456-789</p>
+            <p>example@gmail.com</p>
+            <p>72,north street</p>
+            <p>Mumbai-001</p>
+        </div>
+
+    </div>
+
+    <!-- Bottom -->
+    <div class="footer-bottom">
+        <p>© 2025 My market. All rights reserved.</p>
+        <p class="links">Terms & Conditions | Privacy Policy</p>
+    </div>
+</footer>
+
+
+</body>
+</html>

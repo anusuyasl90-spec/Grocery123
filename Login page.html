@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+<style>
+    /* Layout Container */
+.login-page {
+    height: 100vh;
+    background-color: #fcf8f8;
+}
+
+.split-container {
+    display: flex;
+    height: 100%;
+}
+
+.login-column {
+    flex: 1.2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.image-column {
+    flex: 1;
+}
+
+.image-column img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Card Styling */
+.login-card {
+    background: white;
+    width: 100%;
+    max-width: 500px;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 10px 10px 20px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+.card-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.card-header h1 {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.close-btn {
+    position: absolute;
+    right: 30px;
+    top: 30px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Form Elements */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px 20px;
+    border: 1px solid #5cb85c;
+    border-radius: 12px;
+    outline: none;
+    font-size: 16px;
+}
+
+.input-group input::placeholder {
+    color: #a5d6a7;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 30px 0;
+}
+.form-actions a{
+    text-decoration: none;
+    background-color: green;
+    color:white;
+    padding:10px;
+}
+
+.login-submit {
+    background-color: #5cb85c;
+    color: white;
+    border: none;
+    padding: 12px 45px;
+    border-radius: 10px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.forgot-pass {
+    text-decoration: none;
+    color: #666;
+    font-size: 14px;
+}
+
+/* Divider & Socials */
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 25px 0;
+}
+
+.divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #ccc;
+}
+
+.divider span {
+    padding: 0 15px;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.social-login {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    border: 1px solid #5cb85c;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.social-login img {
+    width: 25px;
+    height: 25px;
+}
+
+.signup-link {
+    text-align: center;
+    font-size: 14px;
+    color: #333;
+}
+
+.signup-link a {
+    color: #5cb85c;
+    text-decoration: none;
+    font-weight: 500;
+}
+</style>
+</head>
+<body>
+    <main class="login-page">
+    <div class="split-container">
+        <div class="login-column">
+            <div class="login-card">
+                <div class="card-header">
+                    <h1>Register Free !</h1>
+                    <button class="close-btn">&times;</button>
+                </div>
+                
+                <form class="login-form">
+                    <div class="input-group">
+                        <input type="email" placeholder="Enter your e-mail">
+                    </div>
+                    <div class="input-group">
+                        <input type="password" placeholder="Password">
+                    </div>
+                    
+                    <div class="form-actions">
+                  <a href="Signup.html">Login</a>
+                        <a href="#" class="forgot-pass">Forget your password?</a>
+                    </div>
+
+                    <div class="divider">
+                        <span>Sign Up Using</span>
+                    </div>
+
+                    <div class="social-login">
+                        <a href="#"><img src="pic48.png" alt="Google"></a>
+                        <a href="#"><img src="pic49.png" alt="Facebook"></a>
+                        <a href="#"><img src="pic50.png" alt="Instagram"></a>
+                        <a href="#"><img src="pic51.png" alt="Twitter"></a>
+                    </div>
+
+                    <p class="signup-link">
+                        Don't have an account ? <a href="#">Create New Account</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+
+        <div class="image-column">
+            <img src="grocery-lifestyle.jpg" alt="Lifestyle">
+        </div>
+    </div>
+</main>
+</body>
+</html>

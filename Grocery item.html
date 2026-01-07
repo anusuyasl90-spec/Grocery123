@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Market Grocery Section</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .product-card:hover { transform: translateY(-5px); transition: all 0.3s ease; }
+        .sidebar-gradient { background: #4caf50; }
+        .footer-bg { background: #f9a825; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+
+    <header class="bg-white py-4 px-8 border-b">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white">
+                <a href="Invoice.html">    <i class="fas fa-shopping-cart"></i></a>
+                </div>
+                <span class="text-green-600 font-bold text-xl leading-tight">The Market<br><span class="text-xs text-green-400">grocery.com</span></span>
+            </div>
+            
+            <div class="flex-1 max-w-2xl mx-12">
+                <div class="relative">
+                    <input type="text" placeholder="Search product category" class="w-full bg-green-500 text-white placeholder-green-100 rounded-full py-3 px-6 focus:outline-none">
+                    <button class="absolute right-4 top-3 text-white"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-6 text-gray-600 text-xl">
+                <img src="pic1.png" class="rounded-full w-10 h-10" alt="Profile">
+            <a href="Wishlist.html"><i class="far fa-heart cursor-pointer"></i></a>    
+                <i class="fas fa-shopping-cart cursor-pointer"></i>
+                <i class="far fa-bell cursor-pointer"></i>
+            </div>
+        </div>
+        <nav class="flex justify-center space-x-10 mt-4 text-gray-700 font-medium text-decoration:none">
+            <a href="Home.html" class="hover:text-green-600">Home</a>
+            <a href="Shopping.html" class="hover:text-green-600">Shopping</a>
+            <a href="Categories.html" class="text-green-600 border-b-2 border-green-600">Categories</a>
+            <a href="Blog.html" class="hover:text-green-600">Blogs</a>
+            <a href="Contact us.html" class="hover:text-green-600">Contact us</a>
+            <a href="About us.html" class="hover:text-green-600">About us</a>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto flex py-8 px-4 gap-8">
+        
+        <aside class="w-1/4 sidebar-gradient text-white p-8 rounded-tr-3xl">
+            <div class="mb-8">
+                <h3 class="text-lg font-bold mb-4">Types of products</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3 cursor-pointer"><input type="checkbox" checked class="accent-black"> <span>Groceries</span></label>
+                    <label class="flex items-center space-x-3 cursor-pointer"><input type="checkbox"> <span>Fresh Fruits</span></label>
+                    <label class="flex items-center space-x-3 cursor-pointer"><input type="checkbox"> <span>Milk & Egg</span></label>
+                    <label class="flex items-center space-x-3 cursor-pointer"><input type="checkbox"> <span>Bakery</span></label>
+                    <label class="flex items-center space-x-3 cursor-pointer"><input type="checkbox"> <span>Vegetables</span></label>
+                    <label class="flex items-center space-x-3 cursor-pointer"><input type="checkbox"> <span>Dry Fruits</span></label>
+                </div>
+            </div>
+
+            <div class="mb-8">
+                <h3 class="text-lg font-bold mb-4">Special offer</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3"><input type="radio" name="offer" class="accent-black"> <span>Discount</span></label>
+                    <label class="flex items-center space-x-3"><input type="radio" name="offer" class="accent-black"> <span>Last minute-deals</span></label>
+                    <label class="flex items-center space-x-3"><input type="radio" name="offer" class="accent-black"> <span>All-inclusive</span></label>
+                </div>
+            </div>
+
+            <div class="mb-8">
+                <h3 class="text-lg font-bold mb-4">Prices Section</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3"><input type="radio" name="price" class="accent-black"> <span>Low to High</span></label>
+                    <label class="flex items-center space-x-3"><input type="radio" name="price" class="accent-black"> <span>High to Low</span></label>
+                    <label class="flex items-center space-x-3"><input type="radio" name="price" class="accent-black"> <span>2500 & Below</span></label>
+                </div>
+            </div>
+
+            <div class="mb-8">
+                <h3 class="text-lg font-bold mb-4">Ratings</h3>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3"><input type="radio" name="rating" class="accent-black"> <span>5 star ★★★★★</span></label>
+                    <label class="flex items-center space-x-3"><input type="radio" name="rating" class="accent-black"> <span>4 star & Above</span></label>
+                </div>
+            </div>
+
+            <button class="w-full bg-white text-green-700 font-bold py-2 rounded-lg mt-4 shadow-lg">Submit</button>
+        </aside>
+
+        <section class="w-3/4">
+            <h2 class="text-2xl font-bold text-center mb-8">Grocery Section</h2>
+            
+            <div class="grid grid-cols-3 gap-6">
+                <script>
+                    const products = [
+                        { name: "Ashirvaad Atta", weight: "1kg", price: "$200", img: "pic18.png" },
+                        { name: "Almond", weight: "750g", price: "$134", img: "pic44 (1).png" },
+                        { name: "Sugar", weight: "1kg", price: "$50", img: "pic44 (3).png" },
+                        { name: "Olive oil", weight: "500l", price: "$450", img: "pic27.png" },
+                        { name: "Ragi Flour", weight: "750g", price: "$234", img: "pic28.png" },
+                        { name: "Gold winner", weight: "750g", price: "$114", img: "pic29.png" },
+                        { name: "Dates", weight: "750g", price: "$114", img: "pic45.png" },
+                        { name: "Rice flour", weight: "500g", price: "$332", img: "pic25.png" },
+                        { name: "Ghee", weight: "1kg", price: "$144", img: "pic44 (2).png" }
+                    ];
+
+                    products.forEach(p => {
+                        document.write(`
+                            <div class="bg-white rounded-xl shadow-md p-4 relative product-card border border-gray-100">
+                                <span class="absolute top-2 left-2 bg-yellow-400 text-xs font-bold px-2 py-1 rounded">20% off</span>
+                                <i class="far fa-heart absolute top-3 right-3 text-green-500 cursor-pointer"></i>
+                                <img src="${p.img}" class="w-full h-32 object-contain mb-4" alt="${p.name}">
+                                <div class="bg-gray-50 -mx-4 -mb-4 p-4 rounded-b-xl">
+                                    <div class="flex justify-between items-center mb-1">
+                                        <span class="text-xs text-green-600 font-bold uppercase tracking-wider">Grocery</span>
+                                        <span class="text-sm">★ 4.5</span>
+                                    </div>
+                                    <h4 class="font-bold text-gray-800 text-sm">${p.name}</h4>
+                                    <p class="text-xs text-gray-500 mb-2">${p.weight}</p>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-lg font-bold text-gray-900">${p.price}</span>
+                                        <button class="border border-gray-300 rounded px-3 py-1 text-sm flex items-center gap-1 hover:bg-green-50">
+                                            Add <i class="fas fa-shopping-cart text-red-500 text-xs"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `);
+                    });
+                </script>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-bg text-gray-800 py-12 px-8 mt-12">
+        <div class="max-w-7xl mx-auto grid grid-cols-4 gap-8">
+            <div>
+                <div class="flex items-center space-x-2 mb-4">
+                    <div class="w-20 h-20 bg-green-500  flex items-center justify-center text-white">
+                        <img src="logo.png">
+                    </div>
+                    <span class="text-green-800 font-bold text-xl">The Market</span>
+                </div>
+                <p class="mb-4">Follow Us On :</p>
+                <div class="flex space-x-4 text-2xl">
+                    <i class="fab fa-facebook cursor-pointer"></i>
+                    <i class="fab fa-instagram cursor-pointer"></i>
+                    <i class="fab fa-whatsapp cursor-pointer"></i>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">company</h4>
+                <ul class="space-y-2 text-sm">
+                    <li>About us</li>
+                    <li>Blog</li>
+                    <li>Contact us</li>
+                    <li>Career</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Customer service</h4>
+                <ul class="space-y-2 text-sm">
+                    <li>My Account</li>
+                    <li>Track your order</li>
+                    <li>Return</li>
+                    <li>FAQ</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Contact info</h4>
+                <ul class="space-y-2 text-sm">
+                    <li>123-456-789</li>
+                    <li>example@gmail.com</li>
+                    <li>72,north street</li>
+                    <li>Mumbai-001</li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-center mt-12 pt-8 border-t border-yellow-600 text-xs">
+            © 2025 My market. All rights reserved. <br>
+            Terms & Conditions | Privacy Policy
+        </div>
+    </footer>
+
+</body>
+</html>

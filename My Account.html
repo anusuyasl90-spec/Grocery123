@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Market - My Account</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+    :root {
+    --primary-green: #58b456;
+    --dark-green: #469c44;
+    --black: #000000;
+    --footer-bg: #f39c12; /* Orange-Yellow from image */
+    --light-gray: #f9f9f9;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    color: #333;
+}
+   * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Nunito Sans', sans-serif;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+}
+
+/* HEADER */
+.header {
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,.1);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    color: #2e7d32;
+}
+
+.search-box {
+    width: 65%;
+    position: relative;
+    color:white;
+}
+
+.search-box input {
+    font-size: 20px;
+    width: 100%;
+    padding: 20px 8%;
+    border-radius: 25px;
+    border: none;
+    background: #4caf50;
+    color: #fff;
+}
+
+.search-box i {
+    position: absolute;
+    right:15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #fff;
+}
+
+.header-icons{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.header-icons i{
+    font-size:20px;
+}
+.user-menu{
+    position: relative;
+    width: fit-content;
+}
+
+.user-btn{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    background: #f5f5f5;
+    padding: 8px 12px;
+    border-radius: 25px;
+}
+
+.user-btn img{
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+}
+
+.dropdown{
+    position: absolute;
+    top: 55px;
+    right: -100px;
+    background: rgb(32, 163, 32);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    width: 200px;
+    display: none;
+    overflow: hidden;
+}
+
+.dropdown a{
+    display: block;
+    padding: 12px 15px;
+    text-decoration: none;
+    color:white;
+    font-size: 14px;
+}
+
+.profile{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    background:#ccc;
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding-bottom: 15px;
+}
+
+.menu a {
+    text-decoration: none;
+    color:black;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.menu .active {
+    color: #4caf50;
+}
+
+/* Main Account Section */
+.account-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+h1 {
+    text-align: center;
+    font-family: serif;
+    margin-bottom: 50px;
+}
+
+.account-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 50px;
+}
+
+/* Sidebar Nav */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.nav-btn {
+    padding: 20px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--primary-green);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.nav-btn.active {
+    background-color: var(--black);
+}
+
+/* Form Section */
+.form-section {
+    position: relative;
+}
+
+.profile-pic-container {
+    position: absolute;
+    top: -80px;
+    right: 0;
+}
+
+.profile-large {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-top: -20px;
+    object-fit: cover;
+    border: 3px solid white;
+}
+
+.account-form .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.update-btn {
+    background-color: var(--primary-green);
+    color: white;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-size: 1rem;
+    width: 250px;
+}
+
+/* Footer */
+footer {
+    background-color: var(--footer-bg);
+    padding: 40px 5% 20px;
+    margin-top: 100px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr 1.5fr;
+    gap: 30px;
+}
+
+.footer-links h4 {
+    text-transform: capitalize;
+    margin-bottom: 20px;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+    font-size: 1.5rem;
+    margin-top: 10px;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    margin-top: 40px;
+    padding-top: 20px;
+    font-size: 0.9rem;
+}
+</style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+<header class="header">
+    <div class="container nav">
+        <div class="logo">
+            <img src="logo.png" width="100">
+        </div>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search product category">
+            <i class="fa fa-search"></i>
+        </div>
+             <div class="header-icons">
+        <div class="user-menu">
+    <div class="user-btn" onclick="toggleDropdown()">
+        <img src="pic1.png" alt="User">
+    </div>
+
+    <div class="dropdown" id="dropdownMenu">
+        <a href="My Account.html"> Personal Information</a>
+        <a href="My order.html"> My Order</a>
+        <a href="Track order.html"> Tracking order</a>
+        <a href="Password manager.html"> Password manager</a>
+        <a href="Logout.html"> Logout</a>
+    </div>
+</div>
+<script>
+
+function toggleDropdown(){
+    const menu = document.getElementById("dropdownMenu");
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+document.addEventListener("click", function(event){
+    const userMenu = document.querySelector(".user-menu");
+    const dropdown = document.getElementById("dropdownMenu");
+
+    if(!userMenu.contains(event.target)){
+        dropdown.style.display = "none";
+    }
+});
+</script>
+
+     <a href="Wishlist.html">  <i class="fa-regular fa-heart"></i></a> 
+        <i class="fa fa-cart-shopping"></i>
+        <i class="fa-regular fa-bell"></i>
+    </div>
+    </div>
+
+    <nav class="menu">
+        <a href="Home.html" class="active">Home</a>
+        <a href="Shopping.html">Shopping</a>
+        <a href="Categories.html">Categories</a>
+        <a href="Blog.html">Blogs</a>
+        <a href="Contact us.html">Contact us</a>
+        <a href="About us.html">About us</a>
+    </nav>
+</header>
+
+    <main class="account-container">
+        <h1>My Account</h1>
+        
+        <div class="account-grid">
+            <aside class="sidebar">
+             <button class="nav-btn active">Personal Information</button>  
+               <button class="nav-btn">My Order</button> 
+               <button class="nav-btn">Password Manager</button>
+               <button class="nav-btn">Logout</button> 
+            </aside>
+
+            <section class="form-section">
+                <div class="profile-pic-container">
+                    <img src="pic1.png" alt="Profile Picture" class="profile-large">
+                </div>
+                
+                <form class="account-form">
+                    <div class="row">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text">
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>E-mail</label>
+                        <input type="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <input type="text">
+                    </div>
+
+                    <button type="submit" class="update-btn">Update Change</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="logo-footer.png" alt="Logo">
+                <p>Follow Us On :</p>
+                <div class="social-icons">
+                    <i class="fab fa-facebook"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>company</h4>
+                <ul>
+                    <li>About us</li>
+                    <li>Blog</li>
+                    <li>Contact us</li>
+                    <li>Career</li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Customer service</h4>
+                <ul>
+                    <li>My Account</li>
+                    <li>Track your order</li>
+                    <li>Return</li>
+                    <li>FAQ</li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Our information</h4>
+                <ul>
+                    <li>Privacy</li>
+                    <li>User terms&Conditions</li>
+                    <li>Return Policy</li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Contact info</h4>
+                <p>123-456-789</p>
+                <p>example@gmail.com</p>
+                <p>72, north street, Mumbai-001</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 My market. All rights reserved. | Terms & Conditions | Privacy Policy
+        </div>
+    </footer>
+
+</body>
+</html>
